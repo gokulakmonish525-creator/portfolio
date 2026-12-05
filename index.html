@@ -40,26 +40,26 @@ h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.04em;
 body{overflow-x:hidden}
 /* ---- Achievements gallery room ---- */
 .ach{position:relative;height:100svh;min-height:480px;overflow:hidden;
-  --ach-ceil:clamp(56px,9svh,80px);--ach-floor:clamp(84px,22svh,210px);--ach-top:200px;
-  --ach-avail:calc(100svh - var(--ach-ceil) - var(--ach-floor)*1.75 - var(--ach-top));
-  --ach-h:clamp(90px,var(--ach-avail),420px);
-  --ach-ink:color-mix(in srgb,var(--fg) 80%,var(--bg));--ach-rust:var(--muted);
+  --ach-ceil:clamp(48px,8svh,72px);--ach-floor:clamp(70px,20svh,190px);--ach-top:clamp(150px,26svh,210px);--ach-gut:clamp(12px,2.4vw,40px);--ach-gap:clamp(10px,1.8vw,32px);
+  --ach-avail:calc(100svh - var(--ach-ceil) - var(--ach-floor)*1.6 - var(--ach-top));
+  --ach-h:clamp(70px,var(--ach-avail),420px);
+  --ach-ink:color-mix(in srgb,var(--fg) 80%,var(--bg));--ach-rust:var(--muted);--ach-skin:color-mix(in srgb,var(--fg) 40%,var(--bg));--ach-lapel:color-mix(in srgb,var(--fg) 26%,transparent);
   -webkit-mask-image:linear-gradient(to bottom,transparent,#000 3svh,#000 calc(100% - 4svh),transparent);
   mask-image:linear-gradient(to bottom,transparent,#000 3svh,#000 calc(100% - 4svh),transparent)}
 .ach-room{position:absolute;inset:0;display:flex;flex-direction:column;transition:filter .9s cubic-bezier(.22,1,.36,1)}
 .ach-room.is-focus{filter:blur(10px) brightness(.55)}
 .ach-ceil{height:var(--ach-ceil);flex:none;position:relative;background:color-mix(in srgb,var(--bg) 45%,#000);border-bottom:1px solid color-mix(in srgb,var(--fg) 12%,transparent)}
-.ach-rail{position:absolute;left:0;right:0;bottom:14px;height:3px;background:color-mix(in srgb,var(--fg) 22%,transparent)}
-.ach-spots{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:0 5%;max-width:1152px;margin:0 auto}
+.ach-rail{position:absolute;left:0;right:0;bottom:12px;height:3px;background:color-mix(in srgb,var(--fg) 22%,transparent)}
+.ach-spots{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);column-gap:var(--ach-gap);justify-items:center;padding:0 var(--ach-gut);max-width:1560px;margin:0 auto}
 .ach-spot{width:16px;height:14px;background:color-mix(in srgb,var(--fg) 45%,var(--bg));border-radius:2px 2px 6px 6px;position:relative}
 .ach-spot::after{content:"";position:absolute;left:50%;top:100%;width:6px;height:6px;border-radius:50%;transform:translateX(-50%);background:var(--fg);box-shadow:0 0 14px 6px color-mix(in srgb,var(--fg) 40%,transparent)}
-.ach-wall{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2.2svh,26px);padding-bottom:calc(var(--ach-floor)*.75);
+.ach-wall{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2svh,24px);padding-bottom:calc(var(--ach-floor)*.6);
   background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 70%,#000) 0,color-mix(in srgb,var(--bg) 92%,var(--fg)) 14%,color-mix(in srgb,var(--bg) 92%,var(--fg)) 86%,color-mix(in srgb,var(--bg) 70%,#000) 100%)}
-.ach-head{width:100%;max-width:72rem;margin:0 auto;padding:0 20px}
-.ach-head p{max-width:34rem;font-size:clamp(11px,1.7svh,15px);line-height:1.5;color:var(--muted)}
-.ach-grid{width:100%;max-width:72rem;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:repeat(5,1fr);column-gap:clamp(16px,3vw,48px);row-gap:10px}
+.ach-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;width:100%;max-width:1560px;margin:0 auto;padding:0 var(--ach-gut)}
+.ach-head p{max-width:28rem;font-size:clamp(11px,1.7svh,15px);line-height:1.5;color:var(--muted)}
+.ach-grid{width:100%;max-width:1560px;margin:0 auto;padding:0 var(--ach-gut);display:grid;grid-template-columns:repeat(5,1fr);column-gap:var(--ach-gap);row-gap:10px}
 .ach-cell{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.4svh,14px);min-width:0}
-.ach-cell::before{content:"";position:absolute;left:50%;top:-4%;width:135%;height:calc(var(--ach-h)*1.22);transform:translateX(-50%);border-radius:999px 999px 0 0;pointer-events:none;
+.ach-cell::before{content:"";position:absolute;left:50%;top:-4%;width:125%;height:calc(var(--ach-h)*1.22);transform:translateX(-50%);border-radius:999px 999px 0 0;pointer-events:none;
   background:radial-gradient(ellipse 52% 62% at 50% 40%,color-mix(in srgb,var(--fg) 15%,transparent),transparent 72%)}
 .ach-frame{position:relative;z-index:1;height:var(--ach-h);width:100%;display:flex;align-items:center;justify-content:center}
 .ach-btn{all:unset;cursor:zoom-in;display:flex;max-width:100%;max-height:100%}
@@ -72,21 +72,26 @@ body{overflow-x:hidden}
   background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 60%,#000),color-mix(in srgb,var(--surf) 75%,#000) 55%,color-mix(in srgb,var(--bg) 40%,#000));
   border-top:1px solid color-mix(in srgb,var(--fg) 14%,transparent)}
 .ach-floor::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 90% at 50% 0,color-mix(in srgb,var(--fg) 14%,transparent),transparent 70%);pointer-events:none}
-.ach-people{position:absolute;left:0;right:0;bottom:0;height:calc(var(--ach-floor)*1.75);z-index:3;pointer-events:none;overflow:hidden}
-.ach-note{position:absolute;z-index:4;right:max(20px,calc((100vw - 72rem)/2 + 20px));bottom:clamp(12px,3svh,28px);display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:clamp(9px,1.5svh,13px);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);pointer-events:none}
+.ach-people{position:absolute;left:0;right:0;bottom:0;height:calc(var(--ach-floor)*1.6);z-index:3;pointer-events:none;overflow:hidden}
+.ach-note{position:absolute;z-index:4;right:var(--ach-gut);bottom:clamp(12px,3svh,28px);display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:clamp(9px,1.5svh,13px);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);pointer-events:none}
 @media (max-width:640px){.ach-note{display:none}}
 .ach-p{position:absolute;overflow:visible;pointer-events:none;color:var(--ach-ink)}
 .ach-p.rust{color:var(--ach-rust)}
-.ach-sway{animation:ach-sway var(--d,7s) ease-in-out var(--dl,0s) infinite}
-.ach-walk{left:0;animation:ach-walk var(--d,60s) linear var(--dl,0s) infinite}
-@keyframes ach-sway{0%,100%{transform:translateX(0) rotate(-.6deg)}50%{transform:translateX(5px) rotate(.8deg)}}
-@keyframes ach-walk{from{transform:translateX(-14vw)}to{transform:translateX(112vw)}}
-@media (prefers-reduced-motion:reduce){.ach-sway{animation:none}.ach-walk{animation:none;transform:translateX(var(--rx,40vw))}.ach-room{transition:none}}
+.ach-p.lt{color:color-mix(in srgb,var(--fg) 55%,var(--bg))}
+.ach-w{position:absolute;left:0;aspect-ratio:60/186;animation:ach-walk var(--d,60s) linear var(--dl,0s) infinite}
+.ach-w.l{animation-name:ach-walk-l}
+.ach-w .ach-p{position:relative;display:block}
+.ach-bob{animation:ach-bob var(--bd,1.2s) ease-in-out infinite}
+@keyframes ach-walk{from{transform:translateX(-16vw)}to{transform:translateX(114vw)}}
+@keyframes ach-walk-l{from{transform:translateX(114vw)}to{transform:translateX(-16vw)}}
+@keyframes ach-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.8%)}}
+@media (prefers-reduced-motion:reduce){.ach-w{animation:none;transform:translateX(var(--rx,40vw))}.ach-bob{animation:none}.ach-room{transition:none}}
 @media (max-width:1023px){
-  .ach{--ach-h:clamp(60px,calc(var(--ach-avail)/2 - 22px),300px)}
+  .ach{--ach-h:clamp(54px,calc(var(--ach-avail)/2 - 22px),300px)}
+  .ach-head{flex-direction:column;align-items:flex-start;gap:6px}
   .ach-grid{grid-template-columns:repeat(6,1fr)}.ach-cell{grid-column:span 2}.ach-cell:nth-child(n+4){grid-column:span 3}}
 @media (max-width:640px){
-  .ach{--ach-top:200px;--ach-h:clamp(54px,calc(var(--ach-avail)/3 - 22px),200px)}
+  .ach{--ach-top:clamp(190px,32svh,240px);--ach-h:clamp(48px,calc(var(--ach-avail)/3 - 22px),200px)}
   .ach-grid{grid-template-columns:repeat(2,1fr)}.ach-cell,.ach-cell:nth-child(n+4){grid-column:span 1}.ach-cell:first-child{grid-column:span 2}}
 /* focus mode */
 .ach-back{position:fixed;inset:0;z-index:80;background:color-mix(in srgb,var(--bg) 45%,transparent);animation:ach-fade .6s ease both}
@@ -101,6 +106,14 @@ body{overflow-x:hidden}
 
 .navscroll{scrollbar-width:none}.navscroll::-webkit-scrollbar{display:none}
 ::selection{background:var(--fg);color:var(--bg)}
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--fg) 26%,transparent) transparent}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--fg) 22%,transparent);border-radius:999px}
+::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--fg) 48%,transparent)}
+::-webkit-scrollbar-corner{background:transparent}
+.team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px}
+@media (min-width:640px){.team-grid{grid-template-columns:repeat(6,minmax(0,calc(clamp(96px,19svh,190px)*.8)));justify-content:space-between;column-gap:clamp(10px,2vw,28px)}}
 </style>
 <div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
@@ -182,12 +195,12 @@ const EXPERIENCE = [
    photos -> array of 'path.jpg' or { src:'', caption:'' }
    ===================================================================== */
 const MBS_ALLOW_EDIT = true;
-const MBS_VERSION = '4';
+const MBS_VERSION = '5';
 
 const MBS_DEFAULT = {
   intro: 'A evolving collection of my journey at Muthoot Business School, highlighting the projects, industry engagements, collaborative initiatives and learning experiences that have contributed to my growth and understanding of the business world.',
   folders: [
-    { id:'learning', kind:'learning', title:'Learning Team', caption:'Meet the team, plus our CBT and Design Thinking work.',
+    { id:'learning', kind:'learning', title:'Learning Team',
       team:{ name:'Triumphant', tagline:'Six Minds, One Journey', logo:'team/triumphant-logo.png',
         intro:'A team of six individuals bringing together diverse academic backgrounds, professional experiences and perspectives. Each member contributes a unique set of strengths and ideas, shaping how we collaborate, approach challenges and learn from one another. Together, we turn our differences into our greatest strength.',
         members:[
@@ -214,7 +227,7 @@ const MBS_DEFAULT = {
           ] },
         ] },
       ] },
-    { id:'internship', kind:'entries', title:'Internship Projects', caption:'Projects, responsibilities, presentations and reflections.',
+    { id:'internship', kind:'entries', title:'Internship Projects',
       fields:[['summary','Overview'],['responsibilities','Responsibilities'],['files','Presentations & supporting documents'],['photos','Photographs'],['keyLearnings','Key learnings'],['reflection','Personal reflection']],
       entries:[
         { id:'csr-muthoot', title:'CSR Internship, Muthoot Head Office', meta:'Kochi · 06/2026 – 08/2026',
@@ -224,7 +237,7 @@ const MBS_DEFAULT = {
           responsibilities:['Supported the Snehasancharini Initiative by entering applicant details and reviewing and evaluating applications for electric wheelchair assistance for persons with disabilities.','Prepared a project presentation for the Muthoot Cricket Academy, consolidating construction requirements and quotations, and coordinated with relevant personnel to gather project details.','Contributed to Muthoot Asha Shakti, an initiative honouring ASHA workers, by managing participant registration and supporting the coordination and execution of the recognition ceremony.'],
           keyLearnings:['Developed an understanding of how social initiatives translate organisational intent into measurable community impact.','Recognised the importance of cross-functional coordination and information gathering in moving projects from planning to execution.','Understood how structured coordination and attention to detail contribute to the effective delivery of community-focused initiatives.'] },
       ] },
-    { id:'wil', kind:'topics', title:'Work Integrated Learning (WIL) Projects', caption:'Initiatives I worked on during my WIL at Muthoot Finance’s CSR Department.',
+    { id:'wil', kind:'topics', title:'Work Integrated Learning (WIL) Projects',
       topics:[
         { id:'asha-shakti', title:'Muthoot Asha Shakti', noPpt:true, blocks:[
           { label:'Project Overview', text:'Muthoot Asha Shakti is an initiative aimed at recognising and honouring the invaluable contributions of ASHA (Accredited Social Health Activists) workers in Kerala. As part of my Work Integrated Learning (WIL) at Muthoot Finance’s CSR Department, I had the opportunity to be involved in this initiative, which celebrated the dedication and service of these frontline healthcare workers.\n\nBeing part of the initiative provided practical exposure to CSR event planning, coordination and execution. It also offered an opportunity to understand how corporate social responsibility initiatives can create meaningful social impact by recognizing individuals who contribute significantly to society.' },
@@ -235,7 +248,7 @@ const MBS_DEFAULT = {
           { label:'Key Learnings', list:['Gained practical exposure to the planning, coordination and execution of a CSR initiative.','Stakeholder Coordination: Understood the importance of coordinating with different stakeholders to ensure smooth event execution.','Recognized how corporate initiatives can acknowledge and appreciate the contributions of frontline community workers.','Developed an understanding of teamwork, communication and operational coordination in managing CSR activities.','Gained insights into how organizations can extend their impact beyond business objectives through meaningful community engagement.'] },
         ] },
       ] },
-    { id:'fests', kind:'topics', title:'College Fests', caption:'Inter-collegiate competitions and fests.',
+    { id:'fests', kind:'topics', title:'College Fests & Industry Exposure',
       topics:[
         { id:'ushus-2026', title:'Ushus 2026 – IMPERIUM | Venturium: Best Management Team', noPpt:true,
           summary:'Represented Muthoot Business School in Venturium – Best Management Team, as part of Ushus 2026 – IMPERIUM, an intercollegiate management fest organised by Christ University, Bengaluru, on November 4–5, 2026. The competition involved team-based management activities and challenges.',
@@ -246,9 +259,6 @@ const MBS_DEFAULT = {
               { src:'photos/ushus-3.jpg', caption:'Ushus 2026 – IMPERIUM, Christ University, Bengaluru' } ] },
             { label:'Key Learnings', list:['Coordinating with team members, sharing ideas and working towards common objectives.','Analysing situations and approaching challenges logically.','Making timely decisions while working under pressure.','Responding to unfamiliar tasks and changing situations.','Expressing ideas clearly and considering different perspectives.','Applying management concepts to practical challenges.'] },
           ] },
-      ] },
-    { id:'exposure', kind:'topics', title:'Campus & Industry Exposure', caption:'Leadership sessions, summits and industry interactions.',
-      topics:[
         { id:'leadership-lab', title:'Leadership Lab : Personal Leadership Map', noPpt:true, blocks:[
           { photos:[ { src:'photos/leadership-map.jpg', caption:'Personal Leadership Map' } ] },
           { label:'Key Learnings', list:[] },
@@ -263,7 +273,7 @@ const MBS_DEFAULT = {
   ],
 };
 
-const LINKS = [['About me','about'],['Education','education'],['Professional Experience','experience'],['The MBS Experience','mbs'],['Reflections','reflections'],['Where I’m Headed','headed'],['Achievements & Recognitions','achievements'],['Skills','skills'],['Contact','connect']];
+const LINKS = [['About me','about'],['Education','education'],['Professional Experience','experience'],['The MBS Experience','mbs'],['Reflections','reflections'],['Where I’m Headed','headed'],['Achievements & Recognitions','achievements'],['Contact','connect']];
 const THEMES = [['dark','Dark','#141414','#F2F0EB'],['light','Light','#F2F0EB','#141414'],['ink','Ink & Bone','#1B2A49','#EDE6D8'],['oxblood','Oxblood & Blush','#5C1A1B','#F2C9C0'],['espresso','Espresso & Caramel','#2B1D16','#C68B59']];
 
 /* ============================ helpers ============================ */
@@ -530,7 +540,7 @@ function Education() {
           <Reveal key={i} delay={i*.08} className="relative pb-[clamp(14px,5svh,64px)] last:pb-0">
             <span className="absolute top-1.5 h-4 w-4 rounded-full border-[1.5px] border-fg bg-bg -left-[41px] md:-left-[49px]" />
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-9">
-              <div className="grid shrink-0 place-items-center rounded-3xl bg-white p-4" style={{width:'clamp(84px,20svh,168px)',height:'clamp(84px,20svh,168px)'}}>
+              <div className="grid shrink-0 place-items-center rounded-2xl bg-white p-2" style={{width:'clamp(150px,30svh,270px)',height:'clamp(96px,19svh,170px)'}}>
                 <img src={e.logo} alt={e.where + ' logo'} className="max-h-full max-w-full object-contain" loading="lazy" />
               </div>
               <div className="min-w-0">
@@ -546,65 +556,85 @@ function Education() {
   );
 }
 
-/* ============================ experience (zig-zag wavy timeline) ============================ */
+/* ============================ experience (curved zig-zag timeline) ============================ */
 function Experience() {
   const [sel,setSel] = useState(0);
   const [learnOpen,setLearnOpen] = useState(false);
   const [skillsOpen,setSkillsOpen] = useState(false);
-  const pick = (i) => { setSel(i); setLearnOpen(false); setSkillsOpen(false); };
-  const e = EXPERIENCE[sel];
-  const pillBtn = "inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-xs font-semibold transition-colors hover:bg-fg hover:text-bg";
+  const [narrow,setNarrow] = useState(() => typeof window !== 'undefined' && window.innerWidth < 768);
+  useEffect(() => {
+    const f = () => setNarrow(window.innerWidth < 768);
+    window.addEventListener('resize', f);
+    return () => window.removeEventListener('resize', f);
+  }, []);
+  const pick = (i) => { setSel(v => v === i ? -1 : i); setLearnOpen(false); setSkillsOpen(false); };
+  const n = EXPERIENCE.length;
+  const DOT = 22;
+  const xOf = (i) => narrow ? (i % 2 === 0 ? 3 : 8) : (i % 2 === 0 ? 43 : 57);
+  const pillBtn = "inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-semibold transition-colors hover:bg-fg hover:text-bg";
   return (
     <Section id="experience" title="Professional Experience">
-      <div className="grid gap-5 md:grid-cols-[minmax(230px,300px)_1fr] md:gap-10">
-        <ol className="navscroll -mx-1 flex gap-2 overflow-x-auto px-1 pb-1 md:relative md:mx-0 md:flex-col md:gap-0 md:overflow-visible md:border-l md:border-line md:px-0 md:pb-0">
-          {EXPERIENCE.map((x,i) => {
-            const on = i === sel;
-            return (
-              <li key={i} className="shrink-0 md:relative">
-                <button onClick={()=>pick(i)} aria-current={on ? 'true' : undefined}
-                  className={`block w-full rounded-xl border px-3 text-left transition-colors md:rounded-none md:border-0 md:pl-6 ${on ? 'border-fg' : 'border-line'}`}
-                  style={{paddingTop:'clamp(4px,1svh,9px)',paddingBottom:'clamp(4px,1svh,9px)'}}>
-                  <span className="absolute -left-[5px] top-1/2 hidden h-2.5 w-2.5 -translate-y-1/2 rounded-full border border-fg md:block" style={{background: on ? 'var(--fg)' : 'var(--bg)'}} />
-                  <span className="cap block" style={{fontSize:10}}>{x.date}</span>
-                  <span className={`block whitespace-nowrap text-[13px] md:whitespace-normal md:text-sm ${on ? 'font-semibold text-fg' : 'text-muted'}`} style={{lineHeight:1.25}}>{x.role}</span>
+      <div className="relative">
+        {EXPERIENCE.map((e,i) => {
+          const x = xOf(i), nx = xOf(i + 1);
+          const left = !narrow && i % 2 === 0;
+          const on = sel === i;
+          return (
+            <div key={i} className="relative">
+              {i < n - 1 && (
+                <svg className="pointer-events-none absolute left-0 w-full overflow-visible" style={{top:DOT,height:'100%'}} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <motion.path d={`M ${x} 0 C ${x} 58, ${nx} 42, ${nx} 100`} fill="none" stroke="var(--fg)" strokeOpacity=".4" strokeWidth="1.6" vectorEffect="non-scaling-stroke"
+                    initial={{pathLength:0}} whileInView={{pathLength:1}} viewport={{once:true,margin:'-8%'}} transition={{duration:1.2,ease:'easeInOut'}} />
+                </svg>
+              )}
+              <motion.span className="absolute z-10 block h-4 w-4 -translate-x-1/2 rounded-full border-2 border-fg" style={{left:x+'%',top:DOT - 8}}
+                animate={{background:on ? 'var(--fg)' : 'var(--bg)',scale:on ? 1.25 : 1}} transition={spring} />
+              <Reveal delay={.05} className={`relative pb-[clamp(22px,5svh,56px)] ${narrow ? 'ml-[14%]' : left ? 'mr-auto w-[40%]' : 'ml-auto w-[40%]'}`}>
+                <button onClick={()=>pick(i)} aria-expanded={on} className={`block w-full ${left ? 'text-right' : 'text-left'}`}>
+                  <span className="cap block" style={{fontSize:12,letterSpacing:'.2em'}}>{e.date}</span>
+                  <span className="mt-1.5 block font-bold" style={{fontSize:'clamp(21px,2.5vw,32px)',lineHeight:1.12}}>{e.role}</span>
+                  <span className="mt-1 block text-muted" style={{fontSize:'clamp(15px,1.5vw,19px)'}}>{e.org}</span>
+                  <span className={`mt-2 flex flex-wrap items-center gap-2 ${left ? 'justify-end' : ''}`}>
+                    {e.current && <span className="rounded-full bg-fg px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-widest text-bg">Current</span>}
+                    {e.note && <span className="rounded-full border border-line px-2.5 py-0.5 text-[11px] uppercase tracking-widest text-muted">{e.note}</span>}
+                    <span className="text-sm font-semibold text-muted">{on ? 'Hide details −' : 'View details +'}</span>
+                  </span>
                 </button>
-              </li>
-            );
-          })}
-        </ol>
-        <div key={sel} className="min-w-0 overflow-y-auto rounded-2xl border border-line bg-surf p-5 md:p-6" style={{maxHeight:'calc(100svh - 230px)',minHeight:260}}>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="cap">{e.date}</span>
-            {e.current && <span className="rounded-full bg-fg px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-bg">Current</span>}
-            {e.note && <span className="rounded-full border border-line px-2.5 py-0.5 text-[10px] uppercase tracking-widest text-muted">{e.note}</span>}
-          </div>
-          <h3 className="mt-3 text-2xl font-bold md:text-3xl" style={{lineHeight:1.05}}>{e.role}</h3>
-          <p className="mt-1 text-sm text-muted">{e.org}</p>
-          {e.points.length > 0 && <ul className="mt-4 space-y-2 text-sm leading-relaxed text-fg/90">{e.points.map((t,k)=><li key={k} className="flex gap-2"><span className="text-muted">—</span><span>{t}</span></li>)}</ul>}
-          {(e.learn.length > 0 || e.skills.length > 0) && (
-            <div className="mt-4 flex flex-wrap gap-2">
-              {e.learn.length > 0 && <button onClick={()=>setLearnOpen(o=>!o)} aria-expanded={learnOpen} className={pillBtn}>Key learnings <motion.span animate={{rotate:learnOpen?45:0}} transition={spring}>+</motion.span></button>}
-              {e.skills.length > 0 && <button onClick={()=>setSkillsOpen(o=>!o)} aria-expanded={skillsOpen} className={pillBtn}>Skills developed <motion.span animate={{rotate:skillsOpen?45:0}} transition={spring}>+</motion.span></button>}
+                <AnimatePresence initial={false}>
+                  {on && (
+                    <motion.div key="d" initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}} transition={{duration:.45,ease:[.22,1,.36,1]}} className="overflow-hidden text-left">
+                      <div className="mt-4 rounded-2xl border border-line bg-surf p-5 md:p-6">
+                        {e.points.length > 0 && <ul className="space-y-2.5 text-base leading-relaxed text-fg/90">{e.points.map((t,k)=><li key={k} className="flex gap-2.5"><span className="text-muted">—</span><span>{t}</span></li>)}</ul>}
+                        {(e.learn.length > 0 || e.skills.length > 0) && (
+                          <div className="mt-5 flex flex-wrap gap-2">
+                            {e.learn.length > 0 && <button onClick={()=>setLearnOpen(o=>!o)} aria-expanded={learnOpen} className={pillBtn}>Key learnings <motion.span animate={{rotate:learnOpen?45:0}} transition={spring}>+</motion.span></button>}
+                            {e.skills.length > 0 && <button onClick={()=>setSkillsOpen(o=>!o)} aria-expanded={skillsOpen} className={pillBtn}>Skills developed <motion.span animate={{rotate:skillsOpen?45:0}} transition={spring}>+</motion.span></button>}
+                          </div>
+                        )}
+                        <AnimatePresence initial={false}>
+                          {learnOpen && (
+                            <motion.div key="learn" initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}} transition={{duration:.4,ease:'easeOut'}} className="overflow-hidden">
+                              <div className="cap mb-2 mt-5">Key learnings</div>
+                              <ul className="space-y-2 text-base">{e.learn.map((t,k)=><li key={k} className="flex gap-2.5"><span className="text-muted">•</span><span>{t}</span></li>)}</ul>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                        <AnimatePresence initial={false}>
+                          {skillsOpen && (
+                            <motion.div key="skills" initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}} transition={{duration:.4,ease:'easeOut'}} className="overflow-hidden">
+                              <div className="cap mb-2 mt-5">Skills developed</div>
+                              <div className="flex flex-wrap gap-2">{e.skills.map(sk=><span key={sk} className="chip" style={{fontSize:14}}>{sk}</span>)}</div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </Reveal>
             </div>
-          )}
-          <AnimatePresence initial={false}>
-            {learnOpen && (
-              <motion.div key="learn" initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}} transition={{duration:.4,ease:'easeOut'}} className="overflow-hidden">
-                <div className="cap mb-2 mt-5">Key learnings</div>
-                <ul className="space-y-1.5 text-sm">{e.learn.map((t,k)=><li key={k} className="flex gap-2"><span className="text-muted">•</span><span>{t}</span></li>)}</ul>
-              </motion.div>
-            )}
-          </AnimatePresence>
-          <AnimatePresence initial={false}>
-            {skillsOpen && (
-              <motion.div key="skills" initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}} transition={{duration:.4,ease:'easeOut'}} className="overflow-hidden">
-                <div className="cap mb-2 mt-5">Skills developed</div>
-                <div className="flex flex-wrap gap-2">{e.skills.map(sk=><span key={sk} className="chip">{sk}</span>)}</div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
+          );
+        })}
       </div>
     </Section>
   );
@@ -635,7 +665,6 @@ function FolderArt({ title, cat, open, setOpen, children, caption, onActivate })
           </div>
         </motion.div>
       </div>
-      <p className="mt-4 text-xs leading-snug text-muted">{caption}</p>
       {children && <div className="mt-2 flex flex-wrap gap-4 text-xs font-semibold">{children}</div>}
     </div>
   );
@@ -714,18 +743,18 @@ function MbsTeam({ team }) {
         </div>
         <div className="min-w-0 text-center sm:text-left">
           <div className="cap">Meet the team</div>
-          <h5 className="display mt-1 font-bold" style={{fontSize:'clamp(28px,5.6svh,48px)',lineHeight:1}}>{t.name}</h5>
+          <h5 className="display mt-1 font-bold" style={{fontSize:'clamp(26px,5svh,44px)',lineHeight:1}}>{t.name}</h5>
           {t.tagline && <p className="display mt-1 font-semibold" style={{fontSize:'clamp(14px,2.2svh,18px)',letterSpacing:'-0.02em'}}>{t.tagline}</p>}
-          {t.intro && <p className="mt-2 max-w-3xl text-xs leading-relaxed text-fg/90 md:text-sm">{t.intro}</p>}
+          {t.intro && <p className="mt-2 max-w-3xl text-xs leading-relaxed text-fg/90">{t.intro}</p>}
         </div>
       </div>
-      <div className="grid grid-cols-3 gap-x-3 gap-y-4 sm:grid-cols-6 sm:gap-4">
+      <div className="team-grid">
         {members.map((m,i) => (
           <figure key={i} className="flex min-w-0 flex-col items-center">
-            <div className="w-full overflow-hidden rounded-xl border border-line bg-surf" style={{height:'clamp(84px,19svh,180px)'}}>
+            <div className="w-full overflow-hidden rounded-xl border border-line bg-white" style={{aspectRatio:'4 / 5'}}>
               <SafeImg key={m.photo} src={m.photo} alt={m.name} className="h-full w-full object-cover object-top" fallback={<div className="display grid h-full w-full place-items-center text-3xl font-bold text-muted">{initials(m.name)}</div>} />
             </div>
-            <figcaption className="mt-2 flex min-h-[2.5em] w-full items-start justify-center text-center text-xs font-semibold leading-tight md:text-[13px]">{m.name}</figcaption>
+            <figcaption className="mt-2 flex min-h-[2.4em] w-full items-start justify-center text-center text-xs font-semibold leading-tight md:text-[13px]">{m.name}</figcaption>
           </figure>
         ))}
       </div>
@@ -824,7 +853,7 @@ function MbsPanel({ folder, onClose, setLight }) {
           {subs.map((sb,i) => <button key={sb.id} role="tab" aria-selected={tab===i} onClick={()=>setTab(i)} className={`chip ${tab===i ? 'hl' : ''}`}>{sb.title}</button>)}
         </div>
       )}
-      <div className="mt-4 overflow-y-auto pr-1" style={{maxHeight:'calc(100svh - 300px)',minHeight:240}}>
+      <div className="mt-4 overflow-y-auto pr-1" style={folder.kind === 'learning' && tab === 0 ? undefined : {maxHeight:'calc(100svh - 300px)',minHeight:240}}>
         {folder.kind === 'learning' && (tab === 0 ? <MbsTeam team={folder.team} /> : <MbsSubject s={subs[tab]} bare />)}
         {folder.kind === 'topics' && (isEmpty(folder.topics)
           ? <div className="rounded-2xl border border-dashed border-line p-8 text-sm text-muted">Topics to be added.</div>
@@ -907,34 +936,6 @@ const GOALS = [
   { title:'Short-Term Goals', sub:'Building My Foundation', items:['Complete my PGDM with a strong understanding of business and finance.','Develop practical knowledge through internships and industry exposure.','Strengthen my communication, analytical and decision-making skills.','Build confidence in handling responsibilities and professional challenges.','Secure an opportunity to begin my career in a growth-oriented organization.'] },
   { title:'Long-Term Goals', sub:'The Life I Aspire to Build', items:['Establish a rewarding and financially secure professional career.','Progress into leadership roles with greater responsibility and decision-making opportunities.','Build a life and career in the UAE, with long-term stability and growth.','Achieve financial independence and create lasting assets, including owning a home, car and bike.','Provide my parents with financial security and the freedom to enjoy their retirement.'] },
 ];
-
-const SKILLS = [
-  { h:'Operations & Events', d:'Running live events and logistics with precision.', tags:['Event Operations','Scheduling','Athlete Coordination','Logistics Management','Distribution Planning','Inventory Management','Quality Control','Execution'], hl:['Event Operations','Logistics Management'] },
-  { h:'Management & Strategy', d:'Planning, coordinating and documenting the work.', tags:['Coordination','Strategic Planning','Data Management','Documentation','Analytical Thinking','Team Leadership','Resource Management','Problem-Solving'], hl:['Strategic Planning','Team Leadership'] },
-  { h:'Communication & Sales', d:'Presenting ideas and working with people.', tags:['Presentation Development','Professional Communication','Parent Communication','Customer Relationship Management','Sales Techniques','Merchandising','Persuasion','Product Knowledge'], hl:['Presentation Development','Professional Communication'] },
-  { h:'Sports & Coaching', d:'Coaching, activity planning and teamwork.', tags:['Sports Coaching','Activity Planning','Child Engagement','Time Management','Teamwork','Adaptability','Event Support'], hl:['Sports Coaching'] },
-];
-
-function Skills() {
-  const ref = useRef(null);
-  const inView = useInView(ref,{once:true,margin:'-120px'});
-  let k = 0;
-  return (
-    <Section id="skills" title="Skills">
-      <div ref={ref} className="grid gap-x-10 md:grid-cols-2 lg:grid-cols-4">
-        {SKILLS.map((c,ci) => (
-          <Reveal key={c.h} delay={ci*.08} className="border-t border-fg py-4">
-            <h3 className="text-2xl font-bold" style={{lineHeight:1.05}}>{c.h}</h3>
-            <p className="mb-4 mt-2 text-sm text-muted">{c.d}</p>
-            <div className="flex flex-wrap gap-2">
-              {c.tags.map(t => { const idx = k++; return <span key={t} className={`chip ${c.hl.includes(t)?'hl':''} ${inView?'wave':''}`} style={{...(inView?{animationDelay:`${idx*.06}s`}:{}),paddingTop:'clamp(3px,.7svh,6px)',paddingBottom:'clamp(3px,.7svh,6px)'}}>{t}</span>; })}
-            </div>
-          </Reveal>
-        ))}
-      </div>
-    </Section>
-  );
-}
 
 function Reflections() {
   const [openN,setOpenN] = useState(null);
@@ -1033,16 +1034,18 @@ const ACH = [
 
 /* Visitors: x = left %, h = height as % of the floor, b = bottom %, sym = silhouette, a = animation */
 const VISITORS = [
-  { sym:'stand', x:5,  h:78, b:20, o:.55, a:'sway', d:7.5, dl:0 },
-  { sym:'stand', x:11, h:90, b:8,  o:.6,  a:'sway', d:9,   dl:-2, rust:1 },
-  { sym:'stand', x:17, h:74, b:24, o:.5,  a:'sway', d:8,   dl:-4 },
-  { sym:'stand', x:79, h:76, b:22, o:.5,  a:'sway', d:8.5, dl:-1 },
-  { sym:'stand', x:85, h:92, b:6,  o:.6,  a:'sway', d:7,   dl:-3 },
-  { sym:'stand', x:91, h:80, b:18, o:.55, a:'sway', d:9.5, dl:-5, rust:1 },
-  { sym:'walk',  x:0,  h:96, b:2,  o:.45, a:'walk', d:46,  dl:-12, rx:'28vw' },
-  { sym:'walk',  x:0,  h:72, b:26, o:.35, a:'walk', d:78,  dl:-40, rx:'62vw' },
-  { sym:'walk',  x:0,  h:84, b:14, o:.4,  a:'walk', d:62,  dl:-25, rx:'80vw' },
-  { sym:'walk',  x:0,  h:68, b:30, o:.3,  a:'walk', d:90,  dl:-60, rx:'45vw' },
+  { sym:'coat',  h:94, b:2,  o:.50, d:44, dl:-8,  dir:1,  bl:'b', rx:'20vw' },
+  { sym:'walk',  h:82, b:10, o:.42, d:58, dl:-33, dir:-1, bl:'b', rx:'70vw' },
+  { sym:'walk2', h:70, b:24, o:.32, d:72, dl:-20, dir:1,  bl:'a', rx:'33vw' },
+  { sym:'coat',  h:76, b:18, o:.36, d:66, dl:-45, dir:-1, bl:'b', rx:'88vw', tone:'lt' },
+  { sym:'walk',  h:90, b:5,  o:.46, d:50, dl:-18, dir:-1, bl:'b', rx:'58vw' },
+  { sym:'walk2', h:64, b:30, o:.28, d:84, dl:-60, dir:1,  bl:'a', rx:'8vw',  tone:'lt' },
+  { sym:'walk',  h:86, b:8,  o:.44, d:40, dl:-26, dir:1,  bl:'b', rx:'76vw' },
+  { sym:'coat',  h:72, b:22, o:.34, d:78, dl:-52, dir:-1, bl:'a', rx:'26vw' },
+  { sym:'walk2', h:96, b:0,  o:.52, d:36, dl:-14, dir:-1, bl:'b', rx:'42vw' },
+  { sym:'walk',  h:68, b:27, o:.30, d:90, dl:-70, dir:1,  bl:'a', rx:'94vw', tone:'lt' },
+  { sym:'walk2', h:80, b:12, o:.40, d:56, dl:-38, dir:1,  bl:'b', rx:'64vw' },
+  { sym:'coat',  h:88, b:4,  o:.46, d:48, dl:-3,  dir:-1, bl:'b', rx:'14vw', tone:'rust' },
 ];
 
 function VisitorDefs() {
@@ -1050,31 +1053,42 @@ function VisitorDefs() {
     <svg width="0" height="0" style={{position:'absolute'}} aria-hidden="true" focusable="false">
       <defs>
         <filter id="vis-blur" x="-60%" y="-20%" width="220%" height="140%"><feGaussianBlur stdDeviation="5 .8" /></filter>
-        <symbol id="p-stand" viewBox="0 0 60 170">
-          <circle cx="30" cy="16" r="10" fill="currentColor" />
-          <path d="M15 36 Q30 28 45 36 L47 92 L13 92 Z M17 90 H29 L28 168 H18 Z M31 90 H43 L42 168 H32 Z" fill="currentColor" />
-        </symbol>
+        <filter id="vis-blur2" x="-90%" y="-20%" width="280%" height="140%"><feGaussianBlur stdDeviation="9 1" /></filter>
         <symbol id="p-walk" viewBox="0 0 60 170">
           <circle cx="31" cy="16" r="10" fill="currentColor" />
           <path d="M16 36 Q31 28 46 36 L47 92 L14 92 Z M16 90 H29 L21 168 H9 Z M31 90 H44 L53 168 H41 Z" fill="currentColor" />
         </symbol>
-        <symbol id="p-woman" viewBox="0 0 60 170">
-          <circle cx="30" cy="6" r="6" fill="currentColor" />
-          <circle cx="30" cy="20" r="9.5" fill="currentColor" />
-          <path d="M26 28 H34 V36 H26 Z M16 38 Q30 30 44 38 L45 78 Q30 84 15 78 Z" fill="currentColor" />
-          <path d="M15 78 H45 L53 168 H31 L30 104 L29 168 H7 Z" fill="currentColor" />
-          <path d="M44 38 L47 42 L20 82 L17 78 Z M8 80 H24 V102 H8 Z" fill="currentColor" />
+        <symbol id="p-walk2" viewBox="0 0 60 170">
+          <circle cx="29" cy="16" r="10" fill="currentColor" />
+          <path d="M15 36 Q29 28 44 36 L46 92 L13 92 Z M15 90 H28 L34 168 H22 Z M30 90 H43 L38 168 H26 Z" fill="currentColor" />
+        </symbol>
+        <symbol id="p-coat" viewBox="0 0 60 170">
+          <circle cx="30" cy="16" r="10" fill="currentColor" />
+          <path d="M14 36 Q30 28 46 36 L52 120 L47 152 L38 168 H33 L30 150 L27 168 H22 L13 152 L8 120 Z" fill="currentColor" />
+        </symbol>
+        <symbol id="p-woman" viewBox="0 0 60 178">
+          <path d="M21 12 C21 3 26 0 30 0 C34 0 39 3 39 12 L41 33 C41.5 38 40 41 37 43 L23 43 C20 41 18.5 38 19 33 Z" fill="currentColor" />
+          <ellipse cx="30" cy="14" rx="5.6" ry="7.4" style={{fill:'var(--ach-skin)'}} />
+          <path d="M27.5 21 H32.5 V31 H27.5 Z" fill="currentColor" />
+          <path d="M13 37 Q22 30 30 31 Q38 30 47 37 L49.5 48 L47 88 Q30 93 13 88 L10.5 48 Z" fill="currentColor" />
+          <path d="M11.5 40 L7 90 L12.5 91.5 L16 50 Z" fill="currentColor" />
+          <path d="M48.5 40 L53.5 66 L46 87 L42 84 L47.5 66 L45 50 Z" fill="currentColor" />
+          <path d="M15 88 H30 L29 160 H4 Z" fill="currentColor" />
+          <path d="M30 88 H45 L56 160 H31 Z" fill="currentColor" />
+          <path d="M6 160 H27 L27 166 L26.2 177 H24.8 L24.5 167 L13 170 L1 175 L5 167 Z" fill="currentColor" />
+          <path d="M54 160 H33 L33 166 L33.8 177 H35.2 L35.5 167 L47 170 L59 175 L55 167 Z" fill="currentColor" />
+          <path d="M30 33 L23 54 L30 86 M30 33 L37 54 L30 86" fill="none" stroke="var(--ach-lapel)" strokeWidth="1" />
         </symbol>
       </defs>
     </svg>
   );
 }
 
-function Person({ sym, cls='', style, sharp }) {
-  const f = sharp ? undefined : 'url(#vis-blur)';
+function Person({ sym, cls='', style, sharp, bl='a', flip=1 }) {
+  const f = sharp ? undefined : (bl === 'b' ? 'url(#vis-blur2)' : 'url(#vis-blur)');
   return (
-    <svg className={`ach-p ${cls}`} style={style} viewBox="0 0 60 186" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-      <use href={`#p-${sym}`} width="60" height="170" filter={f} />
+    <svg className={`ach-p ${cls}`} style={{...style, ...(flip < 0 ? { scale:'-1 1' } : {})}} viewBox="0 0 60 186" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <use href={`#p-${sym}`} width="60" height={sym === 'woman' ? 178 : 170} filter={f} />
       <use href={`#p-${sym}`} width="60" height="170" transform="translate(0 340) scale(1 -1)" opacity=".14" filter="url(#vis-blur)" />
     </svg>
   );
@@ -1084,10 +1098,11 @@ function People() {
   return (
     <div className="ach-people" aria-hidden="true">
       {VISITORS.map((v,i) => (
-        <Person key={i} sym={v.sym} cls={`${v.rust?'rust':''} ach-${v.a}`}
-          style={{left:v.x+'%',bottom:v.b+'%',height:v.h+'%',width:'auto',aspectRatio:'60/186',opacity:v.o,'--d':v.d+'s','--dl':v.dl+'s','--rx':v.rx,marginLeft:'-2.2%'}} />
+        <div key={i} className={`ach-w ${v.dir < 0 ? 'l' : ''}`} style={{bottom:v.b+'%',height:v.h+'%',opacity:v.o,'--d':v.d+'s','--dl':v.dl+'s','--rx':v.rx}}>
+          <Person sym={v.sym} bl={v.bl} flip={v.dir} cls={`ach-bob ${v.tone || ''}`} style={{height:'100%',width:'auto',aspectRatio:'60/186','--bd':(1.05 + (i % 4) * .2) + 's'}} />
+        </div>
       ))}
-      <Person sym="woman" sharp cls="" style={{left:'50%',bottom:'0%',height:'98%',aspectRatio:'60/186',transform:'translateX(-50%)',opacity:.96}} />
+      <Person sym="woman" sharp style={{left:'50%',bottom:'0%',height:'98%',aspectRatio:'60/186',transform:'translateX(-50%)',opacity:.97}} />
     </div>
   );
 }
@@ -1114,8 +1129,8 @@ function Achievements() {
         </div>
         <div className="ach-wall">
           <div className="ach-head">
-            <div className="cap mb-2">05 — Achievements</div>
-            <h2 className="font-bold" style={{fontSize:'clamp(28px,min(8.4svh,9.2vw),72px)',lineHeight:1,marginBottom:'clamp(6px,1.4svh,14px)'}}>Achievements & Recognition.</h2>
+            <div><div className="cap mb-2">05 — Achievements</div>
+            <h2 className="font-bold" style={{fontSize:'clamp(26px,min(6.8svh,8vw),60px)',lineHeight:1}}>Achievements & Recognition.</h2></div>
             <p>A curated collection of milestones, experiences and accomplishments that reflect my professional journey.</p>
           </div>
           <div className="ach-grid">
@@ -1305,7 +1320,6 @@ function App() {
         <Reflections />
         <Headed />
         <Achievements />
-        <Skills />
         <Connect />
       </main>
       <Footer go={go} />
