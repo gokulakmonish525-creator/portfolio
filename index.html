@@ -749,9 +749,9 @@ function MbsPhotos({ items }) {
   return (
     <div className="mt-5 flex flex-wrap gap-3">
       {items.map((p,i) => (
-        <figure key={i} className="min-w-[96px] max-w-[170px] flex-1 basis-[28%]">
-          <div className="aspect-[4/3] w-full overflow-hidden rounded-lg border border-line bg-surf">
-            <SafeImg key={p.src} src={p.src} alt={p.caption || 'Photograph'} className="h-full w-full object-cover" fallback={<div className="grid h-full w-full place-items-center p-1 text-center text-[10px] uppercase tracking-widest text-muted">Photo to be added</div>} />
+        <figure key={i} className={items.length === 1 ? 'w-full max-w-[560px]' : 'min-w-[96px] max-w-[230px] flex-1 basis-[28%]'}>
+          <div className={'w-full overflow-hidden rounded-lg border border-line bg-surf ' + (items.length === 1 ? '' : 'aspect-[4/3]')}>
+            <SafeImg key={p.src} src={p.src} alt={p.caption || 'Photograph'} className={items.length === 1 ? 'block h-auto w-full' : 'h-full w-full object-contain'} fallback={<div className="grid h-full w-full place-items-center p-1 text-center text-[10px] uppercase tracking-widest text-muted">Photo to be added</div>} />
           </div>
           {p.caption && <figcaption className="mt-1.5 text-[11px] leading-snug text-muted">{p.caption}</figcaption>}
         </figure>
