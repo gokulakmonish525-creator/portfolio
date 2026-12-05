@@ -101,6 +101,12 @@ body{overflow-x:hidden}
 
 .navscroll{scrollbar-width:none}.navscroll::-webkit-scrollbar{display:none}
 ::selection{background:var(--fg);color:var(--bg)}
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--fg) 26%,transparent) transparent}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--fg) 22%,transparent);border-radius:999px}
+::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--fg) 48%,transparent)}
+::-webkit-scrollbar-corner{background:transparent}
 </style>
 <div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
@@ -530,8 +536,8 @@ function Education() {
           <Reveal key={i} delay={i*.08} className="relative pb-[clamp(14px,5svh,64px)] last:pb-0">
             <span className="absolute top-1.5 h-4 w-4 rounded-full border-[1.5px] border-fg bg-bg -left-[41px] md:-left-[49px]" />
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-9">
-              <div className="grid shrink-0 place-items-center rounded-3xl bg-white p-4" style={{width:'clamp(84px,20svh,168px)',height:'clamp(84px,20svh,168px)'}}>
-                <img src={e.logo} alt={e.where + ' logo'} className="max-h-full max-w-full object-contain" loading="lazy" />
+              <div className="grid shrink-0 place-items-center rounded-2xl bg-white p-3" style={{width:'clamp(170px,32svh,280px)',height:'clamp(104px,20svh,170px)'}}>
+                <img src={e.logo} alt={e.where + ' logo'} className="h-full w-full object-contain" loading="lazy" />
               </div>
               <div className="min-w-0">
                 <div className="cap" style={{letterSpacing:'.26em'}}>{e.when}</div>
@@ -557,22 +563,41 @@ function Experience() {
   return (
     <Section id="experience" title="Professional Experience">
       <div className="grid gap-5 md:grid-cols-[minmax(230px,300px)_1fr] md:gap-10">
-        <ol className="navscroll -mx-1 flex gap-2 overflow-x-auto px-1 pb-1 md:relative md:mx-0 md:flex-col md:gap-0 md:overflow-visible md:border-l md:border-line md:px-0 md:pb-0">
+        <ol className="navscroll -mx-1 flex gap-2 overflow-x-auto px-1 pb-1 md:hidden">
           {EXPERIENCE.map((x,i) => {
             const on = i === sel;
             return (
-              <li key={i} className="shrink-0 md:relative">
+              <li key={i} className="shrink-0">
                 <button onClick={()=>pick(i)} aria-current={on ? 'true' : undefined}
-                  className={`block w-full rounded-xl border px-3 text-left transition-colors md:rounded-none md:border-0 md:pl-6 ${on ? 'border-fg' : 'border-line'}`}
-                  style={{paddingTop:'clamp(4px,1svh,9px)',paddingBottom:'clamp(4px,1svh,9px)'}}>
-                  <span className="absolute -left-[5px] top-1/2 hidden h-2.5 w-2.5 -translate-y-1/2 rounded-full border border-fg md:block" style={{background: on ? 'var(--fg)' : 'var(--bg)'}} />
+                  className={`block w-full rounded-xl border px-3 py-1.5 text-left transition-colors ${on ? 'border-fg' : 'border-line'}`}>
                   <span className="cap block" style={{fontSize:10}}>{x.date}</span>
-                  <span className={`block whitespace-nowrap text-[13px] md:whitespace-normal md:text-sm ${on ? 'font-semibold text-fg' : 'text-muted'}`} style={{lineHeight:1.25}}>{x.role}</span>
+                  <span className={`block whitespace-nowrap text-[13px] ${on ? 'font-semibold text-fg' : 'text-muted'}`} style={{lineHeight:1.25}}>{x.role}</span>
                 </button>
               </li>
             );
           })}
         </ol>
+        <div className="relative hidden md:block" style={{'--row':'clamp(40px,7.4svh,60px)'}}>
+          <svg className="pointer-events-none absolute left-0 top-0" width="44" style={{height:`calc(var(--row) * ${EXPERIENCE.length})`}} viewBox={`0 0 44 ${EXPERIENCE.length*100}`} preserveAspectRatio="none" aria-hidden="true">
+            <motion.path d={EXPERIENCE.slice(1).reduce((d,_,k) => { const x0 = k % 2 ? 32 : 12, x1 = k % 2 ? 12 : 32, y = k*100 + 50; return d + ` C ${x0} ${y+50}, ${x1} ${y+50}, ${x1} ${y+100}`; }, 'M 12 50')}
+              fill="none" stroke="var(--fg)" strokeOpacity=".4" strokeWidth="1.5" vectorEffect="non-scaling-stroke"
+              initial={{pathLength:0}} whileInView={{pathLength:1}} viewport={{once:true}} transition={{duration:1.2,ease:'easeInOut'}} />
+          </svg>
+          <ol>
+            {EXPERIENCE.map((x,i) => {
+              const on = i === sel;
+              return (
+                <li key={i} className="relative" style={{height:'var(--row)'}}>
+                  <span className="absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] border-fg transition-colors" style={{left:i % 2 ? 32 : 12,top:'50%',background:on ? 'var(--fg)' : 'var(--bg)'}} />
+                  <button onClick={()=>pick(i)} aria-current={on ? 'true' : undefined} className="flex h-full w-full flex-col justify-center pl-[58px] text-left">
+                    <span className="cap block" style={{fontSize:10}}>{x.date}</span>
+                    <span className={`block text-sm ${on ? 'font-semibold text-fg' : 'text-muted'}`} style={{lineHeight:1.2}}>{x.role}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
         <div key={sel} className="min-w-0 overflow-y-auto rounded-2xl border border-line bg-surf p-5 md:p-6" style={{maxHeight:'calc(100svh - 230px)',minHeight:260}}>
           <div className="flex flex-wrap items-center gap-2">
             <span className="cap">{e.date}</span>
