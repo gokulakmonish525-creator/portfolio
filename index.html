@@ -35,11 +35,11 @@ h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.04em;
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chip.wave{animation:none}.caret{animation:none}}
 body{overflow-x:hidden}
 /* ---- Achievements gallery room ---- */
-.ach{position:relative;height:100svh;min-height:480px;overflow:hidden;
-  --ach-ceil:clamp(48px,8svh,72px);--ach-floor:clamp(70px,20svh,190px);--ach-top:clamp(150px,26svh,210px);--ach-gut:clamp(12px,2.4vw,40px);--ach-gap:clamp(10px,1.8vw,32px);
+.ach{position:relative;height:100svh;min-height:440px;overflow:hidden;
+  --ach-ceil:clamp(48px,8svh,72px);--ach-floor:clamp(64px,17svh,170px);--ach-top:clamp(160px,27svh,215px);--ach-gut:clamp(12px,2.4vw,40px);--ach-gap:clamp(10px,1.8vw,32px);
   --ach-avail:calc(100svh - var(--ach-ceil) - var(--ach-floor)*1.6 - var(--ach-top));
   --ach-h:clamp(70px,var(--ach-avail),420px);
-  --ach-ink:color-mix(in srgb,var(--fg) 80%,var(--bg));--ach-rust:var(--muted);--ach-skin:color-mix(in srgb,var(--fg) 40%,var(--bg));--ach-lapel:color-mix(in srgb,var(--fg) 26%,transparent);
+  --ach-warm:#ffd9a3;--ach-ink:color-mix(in srgb,var(--fg) 80%,var(--bg));--ach-rust:var(--muted);--ach-skin:color-mix(in srgb,var(--fg) 40%,var(--bg));--ach-lapel:color-mix(in srgb,var(--fg) 26%,transparent);
   -webkit-mask-image:linear-gradient(to bottom,transparent,#000 3svh,#000 calc(100% - 4svh),transparent);
   mask-image:linear-gradient(to bottom,transparent,#000 3svh,#000 calc(100% - 4svh),transparent)}
 .ach-room{position:absolute;inset:0;display:flex;flex-direction:column;transition:filter .9s cubic-bezier(.22,1,.36,1)}
@@ -48,15 +48,15 @@ body{overflow-x:hidden}
 .ach-rail{position:absolute;left:0;right:0;bottom:12px;height:3px;background:color-mix(in srgb,var(--fg) 22%,transparent)}
 .ach-spots{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);column-gap:var(--ach-gap);justify-items:center;padding:0 var(--ach-gut);max-width:1376px;margin:0 auto}
 .ach-spot{width:16px;height:14px;background:color-mix(in srgb,var(--fg) 45%,var(--bg));border-radius:2px 2px 6px 6px;position:relative}
-.ach-spot::after{content:"";position:absolute;left:50%;top:100%;width:6px;height:6px;border-radius:50%;transform:translateX(-50%);background:var(--fg);box-shadow:0 0 14px 6px color-mix(in srgb,var(--fg) 40%,transparent)}
+.ach-spot::after{content:"";position:absolute;left:50%;top:100%;width:6px;height:6px;border-radius:50%;transform:translateX(-50%);background:var(--ach-warm);box-shadow:0 0 20px 9px color-mix(in srgb,var(--ach-warm) 60%,transparent)}
 .ach-wall{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2svh,24px);padding-bottom:calc(var(--ach-floor)*.6);
-  background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 70%,#000) 0,color-mix(in srgb,var(--bg) 92%,var(--fg)) 14%,color-mix(in srgb,var(--bg) 92%,var(--fg)) 86%,color-mix(in srgb,var(--bg) 70%,#000) 100%)}
+  background:radial-gradient(ellipse 85% 75% at 50% 22%,color-mix(in srgb,var(--ach-warm) 30%,transparent),transparent 72%),linear-gradient(90deg,color-mix(in srgb,var(--bg) 78%,#000) 0,color-mix(in srgb,var(--bg) 84%,var(--ach-warm)) 16%,color-mix(in srgb,var(--bg) 80%,var(--ach-warm)) 84%,color-mix(in srgb,var(--bg) 78%,#000) 100%)}
 .ach-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;width:100%;max-width:1376px;margin:0 auto;padding:0 var(--ach-gut)}
 .ach-head p{max-width:28rem;font-size:clamp(11px,1.7svh,15px);line-height:1.5;color:var(--muted)}
 .ach-grid{width:100%;max-width:1376px;margin:0 auto;padding:0 var(--ach-gut);display:grid;grid-template-columns:repeat(5,1fr);column-gap:var(--ach-gap);row-gap:10px}
 .ach-cell{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.4svh,14px);min-width:0}
 .ach-cell::before{content:"";position:absolute;left:50%;top:-4%;width:125%;height:calc(var(--ach-h)*1.22);transform:translateX(-50%);border-radius:999px 999px 0 0;pointer-events:none;
-  background:radial-gradient(ellipse 52% 62% at 50% 40%,color-mix(in srgb,var(--fg) 15%,transparent),transparent 72%)}
+  background:radial-gradient(ellipse 52% 62% at 50% 40%,color-mix(in srgb,var(--ach-warm) 38%,transparent),transparent 74%)}
 .ach-frame{position:relative;z-index:1;height:var(--ach-h);width:100%;display:flex;align-items:center;justify-content:center}
 .ach-btn{all:unset;cursor:zoom-in;display:flex;max-width:100%;max-height:100%}
 .ach-btn:focus-visible{outline:2px solid var(--fg);outline-offset:6px}
@@ -67,7 +67,7 @@ body{overflow-x:hidden}
 .ach-floor{flex:none;height:var(--ach-floor);position:relative;overflow:hidden;
   background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 60%,#000),color-mix(in srgb,var(--surf) 75%,#000) 55%,color-mix(in srgb,var(--bg) 40%,#000));
   border-top:1px solid color-mix(in srgb,var(--fg) 14%,transparent)}
-.ach-floor::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 90% at 50% 0,color-mix(in srgb,var(--fg) 14%,transparent),transparent 70%);pointer-events:none}
+.ach-floor::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 90% at 50% 0,color-mix(in srgb,var(--ach-warm) 26%,transparent),transparent 70%);pointer-events:none}
 .ach-people{position:absolute;left:0;right:0;bottom:0;height:calc(var(--ach-floor)*1.6);z-index:3;pointer-events:none;overflow:hidden}
 .ach-note{position:absolute;z-index:4;right:var(--ach-gut);bottom:clamp(12px,3svh,28px);display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:clamp(9px,1.5svh,13px);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);pointer-events:none}
 @media (max-width:640px){.ach-note{display:none}}
@@ -192,7 +192,7 @@ const EXPERIENCE = [
    photos -> array of 'path.jpg' or { src:'', caption:'' }
    ===================================================================== */
 const MBS_ALLOW_EDIT = true;
-const MBS_VERSION = '6';
+const MBS_VERSION = '7';
 
 const MBS_DEFAULT = {
   intro: 'A evolving collection of my journey at Muthoot Business School, highlighting the projects, industry engagements, collaborative initiatives and learning experiences that have contributed to my growth and understanding of the business world.',
@@ -210,15 +210,15 @@ const MBS_DEFAULT = {
         ] },
       subjects:[
         { id:'cbt', title:'Current Business Trends (CBT)', label:'Topics', numbered:true, topics:[
-          { id:'upi-mdr', title:'UPI MDR: The End of the Zero-Cost Era', files:[],
+          { id:'upi-mdr', title:'UPI MDR: The End of the Zero-Cost Era', ppt:{ file:'ppt/upi-mdr.pptx', pdf:'ppt/upi-mdr.pdf', thumb:'ppt/upi-mdr-thumb.jpg', slides:8 }, files:[],
             summary:'This presentation explores the introduction of MDR charges on high-value UPI transactions in India, explaining how the charges are distributed among banks and payment apps and their impact on merchants, consumers and the digital payment ecosystem. It also examines the role of MDR in ensuring UPI’s long-term financial sustainability.' },
-          { id:'china-ai-bubble', title:'China’s AI Bubble: Is America Next?', files:[],
+          { id:'china-ai-bubble', title:'China’s AI Bubble: Is America Next?', ppt:{ file:'ppt/china-ai-bubble.pptx', pdf:'ppt/china-ai-bubble.pdf', thumb:'ppt/china-ai-bubble-thumb.jpg', slides:12 }, files:[],
             summary:'The presentation focuses on the AI market bubble in China and examines whether the United States could face a similar situation. It explains the sharp decline in Chinese AI stocks, the reasons behind the market crash, and the warning signs emerging in the US AI industry. It also explores how companies are managing investments, funding and spending amid growing uncertainty. The presentation concludes with a China-US comparison, PESTLE and SWOT analyses, highlighting the risks, opportunities and future of the AI industry.' },
-          { id:'ai-chip-race', title:'The AI Chip Race', files:[],
+          { id:'ai-chip-race', title:'The AI Chip Race', ppt:{ file:'ppt/ai-chip-race.pptx', pdf:'ppt/ai-chip-race.pdf', thumb:'ppt/ai-chip-race-thumb.jpg', slides:11 }, files:[],
             summary:'This presentation explores the global AI chip race, focusing on Alibaba’s Zhenwu M890 chip and China’s efforts to achieve semiconductor independence. It examines competition between NVIDIA, Alibaba, Huawei and AMD, the impact of US export restrictions, and India’s opportunities in developing its semiconductor and AI infrastructure.' },
         ] },
         { id:'design-thinking', title:'Design Thinking', topics:[
-          { id:'muscle-up', title:'Entrepreneurship enabled by Design Thinking', files:[], sections:[
+          { id:'muscle-up', title:'Entrepreneurship enabled by Design Thinking', ppt:{ file:'ppt/muscle-up.pptx', pdf:'ppt/muscle-up.pdf', thumb:'ppt/muscle-up-thumb.jpg', slides:20 }, files:[], sections:[
             { label:'Project Overview', text:'Muscle Up is a proposed smart protein-shake vending system designed for gym environments. The idea addresses the inconvenience of preparing post-workout protein shakes, including carrying protein powder, mixing the shake and cleaning the shaker afterwards.\n\nThe concept brings protein preparation directly into gyms through an automated machine that allows customers to identify themselves, customise their shake, make digital payments and receive their drink conveniently.\n\nThe initial Minimum Viable Product (MVP) includes one machine, a plain one-scoop protein shake priced at ₹99, QR-based customer identification, basic customisation, digital payments and usage tracking.\n\nThe business pitch also explores its proposed deployment across 100 gyms in Mumbai and Bengaluru, unit economics, customer acquisition, investment requirements and a validation roadmap before scaling.' },
             { label:'Key Learnings', list:['Understanding customer inconvenience and identifying opportunities to improve the post-workout experience.','Translating an identified customer problem into a practical business concept.','Understanding why starting with a simple, testable product is important before expanding the business.','Recognising the importance of convenience, personalisation and customer experience in creating value.','Exploring pricing strategies, cost structures, contribution margins and investment requirements.','Understanding the importance of customer feedback, repeat purchases and pilot testing before expanding operations.'] },
           ] },
@@ -231,10 +231,10 @@ const MBS_DEFAULT = {
     { id:'wil', kind:'topics', title:'Work Integrated Learning (WIL) Projects',
       topics:[
         { id:'asha-shakti', title:'Muthoot Asha Shakti', noPpt:true, blocks:[
-          { photos:[
-            { src:'photos/asha-shakti-1.jpg', caption:'The Asha Shakti team beside the initiative’s banner' },
-            { src:'photos/asha-shakti-2.jpg', caption:'Preparing numbered badges for the participants' },
-            { src:'photos/asha-shakti-3.jpg', caption:'The team at the Muthoot Group Head Office' } ] },
+          { event:'Muthoot Asha Shakti', photos:[
+            { src:'photos/asha-shakti-1.jpg' },
+            { src:'photos/asha-shakti-2.jpg' },
+            { src:'photos/asha-shakti-3.jpg' } ] },
           { label:'Project Overview', text:'Muthoot Asha Shakti is an initiative aimed at recognising and honouring the invaluable contributions of ASHA (Accredited Social Health Activists) workers in Kerala. As part of my Work Integrated Learning (WIL) at Muthoot Finance’s CSR Department, I had the opportunity to be involved in this initiative, which celebrated the dedication and service of these frontline healthcare workers.\n\nBeing part of the initiative provided practical exposure to CSR event planning, coordination and execution. It also offered an opportunity to understand how corporate social responsibility initiatives can create meaningful social impact by recognizing individuals who contribute significantly to society.' },
           { label:'Key Learnings', list:['Gained practical exposure to the planning, coordination and execution of a CSR initiative.','Stakeholder Coordination: Understood the importance of coordinating with different stakeholders to ensure smooth event execution.','Recognized how corporate initiatives can acknowledge and appreciate the contributions of frontline community workers.','Developed an understanding of teamwork, communication and operational coordination in managing CSR activities.','Gained insights into how organizations can extend their impact beyond business objectives through meaningful community engagement.'] },
         ] },
@@ -244,26 +244,26 @@ const MBS_DEFAULT = {
         { id:'ushus-2026', title:'Ushus 2026 – IMPERIUM | Venturium: Best Management Team', noPpt:true,
           summary:'Represented Muthoot Business School in Venturium – Best Management Team, as part of Ushus 2026 – IMPERIUM, an intercollegiate management fest organised by Christ University, Bengaluru, on November 4–5, 2026. The competition involved team-based management activities and challenges.',
           blocks:[
-            { photos:[
-              { src:'photos/ushus-1.jpg', caption:'At the USHUS ’26 entrance, Christ University, Bengaluru' },
-              { src:'photos/ushus-2.jpg', caption:'The IMPERIUM opening session, November 4–5' },
-              { src:'photos/ushus-3.jpg', caption:'With teammates during the Venturium challenge' } ] },
+            { event:'Ushus 2026 – IMPERIUM', photos:[
+              { src:'photos/ushus-1.jpg' },
+              { src:'photos/ushus-2.jpg' },
+              { src:'photos/ushus-3.jpg' } ] },
             { label:'Key Learnings', list:['Coordinating with team members, sharing ideas and working towards common objectives.','Analysing situations and approaching challenges logically.','Making timely decisions while working under pressure.','Responding to unfamiliar tasks and changing situations.','Expressing ideas clearly and considering different perspectives.','Applying management concepts to practical challenges.'] },
           ] },
         { id:'dhanam-bfsi', title:'Dhanam BFSI Summit & Award Nite 2026', noPpt:true,
           summary:'The 9th edition of the Dhanam BFSI Summit & Award Nite, held at Le Méridien, Kochi, featured over 500 delegates, 30+ distinguished speakers and leading organisations from banking, NBFCs, insurance, mutual funds, fintech and investment services. The summit served as a platform for exchanging ideas, exploring emerging opportunities and building valuable business connections.',
           blocks:[
-            { photos:[
-              { src:'photos/dhanam-1.jpg', caption:'Featured in Dhanam, Kochi, November 25, 2026' },
-              { src:'photos/dhanam-2.jpg', caption:'At the 9th Dhanam BFSI Summit & Award Nite' },
-              { src:'photos/dhanam-3.jpg', caption:'On stage at the Dhanam BFSI Summit & Award Nite' } ] },
+            { event:'Dhanam BFSI Summit & Award Nite 2026', photos:[
+              { src:'photos/dhanam-1.jpg' },
+              { src:'photos/dhanam-2.jpg' },
+              { src:'photos/dhanam-3.jpg' } ] },
             { label:'Key Learnings', list:['Understood the importance of making financial services accessible while improving financial literacy and investor awareness.','Learned how Artificial Intelligence can support financial education, personalised services and informed decision-making.','Gained insights into how AI-driven solutions can improve banking operations, efficiency and customer experience.','Recognised the growing risks of deepfakes, voice cloning and digital financial scams.','Gained practical insights into BFSI companies, their technologies and the importance of professional communication and networking.'] },
           ] },
       ] },
     { id:'exposure', kind:'topics', title:'Campus',
       topics:[
         { id:'leadership-lab', title:'Leadership Lab : Personal Leadership Map', noPpt:true, blocks:[
-          { photos:[ { src:'photos/leadership-map.jpg', caption:'Personal Leadership Map' } ] },
+          { event:'Leadership Lab: Personal Leadership Map', photos:[ { src:'photos/leadership-map.jpg' } ] },
           { label:'Key Learnings', list:[] },
         ] },
       ] },
@@ -770,8 +770,8 @@ function MbsToggle({ label, children }) {
   );
 }
 
-function MbsPhotos({ items, topic }) {
-  const list = items.map(p => ({ src:p.src, title:p.caption || topic || 'Photograph', sub:'' }));
+function MbsPhotos({ items, topic, event }) {
+  const list = items.map(p => ({ src:p.src, title:event || topic || 'Photograph', sub:'' }));
   const n = list.length;
   const [dims,setDims] = useState(() => list.map(() => 4/3));
   const [miss,setMiss] = useState({});
@@ -798,10 +798,10 @@ function MbsPhotos({ items, topic }) {
                     onLoad={e => setDims(d => { const c = d.slice(); c[i] = e.target.naturalWidth / e.target.naturalHeight || 4/3; return c; })}
                     onError={() => setMiss(m => ({ ...m, [i]: true }))} />
                 </button>}
-            {p.caption && <figcaption className="mt-2 text-[12px] leading-snug text-muted">{p.caption}</figcaption>}
           </figure>
         ))}
       </div>
+      {event && <div className="mt-3 text-sm font-semibold">{event}</div>}
       {f && ReactDOM.createPortal(<AchFocus f={f} setF={setF} dims={dims} miss={miss} refs={refs} items={list} />, document.body)}
     </>
   );
@@ -827,17 +827,36 @@ function PptSlot({ files }) {
   );
 }
 
+function PptCard({ ppt, title }) {
+  return (
+    <div className="overflow-hidden rounded-xl border border-line bg-bg">
+      <div className="aspect-video w-full bg-surf">
+        <SafeImg key={ppt.thumb} src={ppt.thumb} alt={'First slide of ' + title} className="h-full w-full object-cover" fallback={<div className="grid h-full w-full place-items-center text-xs uppercase tracking-widest text-muted">Presentation</div>} />
+      </div>
+      <div className="p-4">
+        <div className="text-sm font-semibold">{ppt.slides} slides</div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <a href={ppt.pdf} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-fg px-4 py-2 text-xs font-semibold text-bg">Open presentation <span aria-hidden="true">↗</span></a>
+          <a href={ppt.file} download target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-xs font-semibold hover:bg-fg hover:text-bg">Download PPT</a>
+        </div>
+      </div>
+    </div>
+  );
+}
 function MbsTopic({ t, n }) {
+  const right = !t.noPpt;
   return (
     <div className="rounded-2xl border border-line bg-surf p-5 md:p-6">
-      <div className={t.noPpt ? '' : 'grid gap-5 md:grid-cols-[1.3fr_1fr] md:items-start md:gap-8'}>
-        <h5 className="display text-xl font-bold md:text-2xl" style={{lineHeight:1.1}}>{n ? n + '. ' : ''}{t.title}</h5>
-        {!t.noPpt && <div><div className="cap mb-2">PPT attachment</div><PptSlot files={t.files} /></div>}
+      <div className={right ? 'grid gap-6 md:grid-cols-[1.2fr_1fr] md:items-start md:gap-10' : ''}>
+        <div className="min-w-0">
+          <h5 className="display text-xl font-bold md:text-2xl" style={{lineHeight:1.1}}>{n ? n + '. ' : ''}{t.title}</h5>
+          {t.summary && <p className="mt-4 max-w-3xl text-xs leading-relaxed text-fg/90 md:text-sm">{t.summary}</p>}
+          {(t.sections||[]).concat(t.blocks||[]).map((b,i) => b.photos
+            ? <MbsPhotos key={i} items={b.photos} topic={t.title} event={b.event} />
+            : <MbsToggle key={i} label={b.label}><MbsBlockBody sec={b} /></MbsToggle>)}
+        </div>
+        {right && <div className="min-w-0"><div className="cap mb-2">Presentation</div>{t.ppt ? <PptCard ppt={t.ppt} title={t.title} /> : <PptSlot files={t.files} />}</div>}
       </div>
-      {t.summary && <p className="mt-4 max-w-3xl text-xs leading-relaxed text-fg/90 md:text-sm">{t.summary}</p>}
-      {(t.sections||[]).concat(t.blocks||[]).map((b,i) => b.photos
-        ? <MbsPhotos key={i} items={b.photos} topic={t.title} />
-        : <MbsToggle key={i} label={b.label}><MbsBlockBody sec={b} /></MbsToggle>)}
     </div>
   );
 }
@@ -1016,7 +1035,7 @@ function Connect() {
             <span className="h-1.5 w-1.5 rounded-full" style={{background:'#34d399'}} />Open to opportunities
           </span>
           <h3 className="display mt-5 font-bold" style={{fontSize:'clamp(40px,7vw,84px)',lineHeight:.95,letterSpacing:'-0.03em'}}>Let’s Connect</h3>
-          <p className="mt-5 max-w-md text-[15px] leading-relaxed text-muted">Open to internships, projects and collaborations across management, CSR and sports operations. Email gets the fastest reply.</p>
+          <p className="mt-5 max-w-md text-[15px] leading-relaxed text-muted">Open to internships, projects and collaborations across management, CSR and sports operations.</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Btn href={`mailto:${PROFILE.email}`}>Send an email <MailIcon/></Btn>
             <Btn outline href={PROFILE.linkedin} target="_blank" rel="noreferrer">LinkedIn <Arrow/></Btn>
