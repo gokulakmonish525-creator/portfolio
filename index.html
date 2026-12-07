@@ -131,7 +131,7 @@ const PROFILE = {
   name: 'Gokula K Monish',
   email: 'gokulakmonish525@gmail.com',
   linkedin: 'https://www.linkedin.com/in/gokula-k-monish-4b0438220',
-  cv: '/Gokula_K_Monish_CV.pdf',
+  cv: 'Gokula_K_Monish_CV.pdf',
   portrait: 'portrait.jpg',             // your photo, kept next to this file
   pitch: 'Sports management graduate moving into business management.',
   now: 'PGDM Student | Muthoot Business School (Batch 2026-2028)',
@@ -260,7 +260,7 @@ const MBS_DEFAULT = {
             { label:'Key Learnings', list:['Understood the importance of making financial services accessible while improving financial literacy and investor awareness.','Learned how Artificial Intelligence can support financial education, personalised services and informed decision-making.','Gained insights into how AI-driven solutions can improve banking operations, efficiency and customer experience.','Recognised the growing risks of deepfakes, voice cloning and digital financial scams.','Gained practical insights into BFSI companies, their technologies and the importance of professional communication and networking.'] },
           ] },
       ] },
-    { id:'exposure', kind:'topics', title:'Campus & Industry Exposure',
+    { id:'exposure', kind:'topics', title:'Campus',
       topics:[
         { id:'leadership-lab', title:'Leadership Lab : Personal Leadership Map', noPpt:true, blocks:[
           { photos:[ { src:'photos/leadership-map.jpg', caption:'Personal Leadership Map' } ] },
@@ -270,7 +270,7 @@ const MBS_DEFAULT = {
   ],
 };
 
-const LINKS = [['About me','about'],['Education','education'],['Professional Experience','experience'],['The MBS Experience','mbs'],['Reflections','reflections'],['Where I’m Headed','headed'],['Achievements & Recognitions','achievements'],['Skills','skills'],['Contact','connect']];
+const LINKS = [['About me','about'],['Education','education'],['Professional Experience','experience'],['The MBS Experience','mbs'],['Reflections','reflections'],['Where I’m Headed','headed'],['Achievements & Recognitions','achievements'],['Contact','connect']];
 const THEMES = [['dark','Dark','#141414','#F2F0EB'],['light','Light','#F2F0EB','#141414'],['ink','Ink & Bone','#1B2A49','#EDE6D8'],['oxblood','Oxblood & Blush','#5C1A1B','#F2C9C0'],['espresso','Espresso & Caramel','#2B1D16','#C68B59']];
 
 /* ============================ helpers ============================ */
@@ -406,7 +406,7 @@ function Hero({ go }) {
   );
   const Social = (
     <div className="flex flex-wrap items-center gap-3">
-      <Btn href={PROFILE.cv} download>Download CV <Arrow/></Btn>
+      <Btn href={PROFILE.cv} download target="_blank">Download CV <Arrow/></Btn>
       <Btn outline onClick={(e)=>{e.preventDefault();go('connect');}} href="#connect">Contact Me</Btn>
       <IconBtn href={PROFILE.linkedin} label="LinkedIn"><LinkedInIcon/></IconBtn>
       <IconBtn href="#connect" label="Email me" onClick={(e)=>{e.preventDefault();go('connect');}}><MailIcon/></IconBtn>
@@ -426,7 +426,7 @@ function Hero({ go }) {
             {Social}
             {Now}
           </div>
-          <Portrait className="mx-auto aspect-[4/5] w-60 rotate-3 md:w-full" />
+          <Portrait className="mx-auto aspect-[4/5] w-60 md:w-full" />
         </div>
         <div className="relative mx-auto mt-24 max-w-6xl">{Titles}</div>
       </section>
@@ -485,14 +485,14 @@ function FlyingPortrait() {
       const y1c = (mobile?.43:.17)*vh + baseW*1.25/2;
       const y2c = mobile ? .40*vh + baseW*1.25/2 : vh*.97 - baseW*sc2*1.25/2;
       const hy = at(p,[y1c,y2c,y2c]) - Math.max(0,q-1)*range;
-      const hRot = at(p,[4,-6,-6]);
+      const hRot = 0;
       const sw = sr.width;
       const sx = sr.left + sw/2;
       const sy = sr.top + sr.height/2;
       const sy0 = sy + (q-.72)*range;
       const qEnd = .72 + Math.max(60, sy0 - vh*.5) / range;
       const t = ease(clamp((q-.72)/(qEnd-.72),0,1));
-      const cx = lerp(hx,sx,t), cy = lerp(hy,sy,t), w = lerp(hw,sw,t), rot = lerp(hRot,-2,t);
+      const cx = lerp(hx,sx,t), cy = lerp(hy,sy,t), w = lerp(hw,sw,t), rot = 0;
       const h = w*1.25;
       node.style.display = sr.bottom < -40 ? 'none' : 'block';
       node.style.width = w + 'px';
@@ -522,7 +522,7 @@ function About({ fly }) {
       <div className="grid items-start gap-8 md:grid-cols-[1.3fr_1fr] md:gap-16">
         <Reveal><p className="max-w-xl text-base leading-relaxed text-fg/90 md:text-lg">{PROFILE.about}</p></Reveal>
         <div className="w-full md:ml-auto" style={{maxWidth:'min(24rem, calc(46svh * .8))'}}>
-          {fly ? <div id="about-slot" className="aspect-[4/5] w-full" /> : <Portrait className="aspect-[4/5] w-full -rotate-2" />}
+          {fly ? <div id="about-slot" className="aspect-[4/5] w-full" /> : <Portrait className="aspect-[4/5] w-full" />}
         </div>
       </div>
     </Section>
@@ -955,33 +955,6 @@ const GOALS = [
   { title:'Long-Term Goals', sub:'The Life I Aspire to Build', items:['Establish a rewarding and financially secure professional career.','Progress into leadership roles with greater responsibility and decision-making opportunities.','Build a life and career in the UAE, with long-term stability and growth.','Achieve financial independence and create lasting assets, including owning a home, car and bike.','Provide my parents with financial security and the freedom to enjoy their retirement.'] },
 ];
 
-const SKILLS = [
-  { h:'Operations & Events', d:'Running live events and logistics with precision.', tags:['Event Operations','Scheduling','Athlete Coordination','Logistics Management','Distribution Planning','Inventory Management','Quality Control','Execution'], hl:['Event Operations','Logistics Management'] },
-  { h:'Management & Strategy', d:'Planning, coordinating and documenting the work.', tags:['Coordination','Strategic Planning','Data Management','Documentation','Analytical Thinking','Team Leadership','Resource Management','Problem-Solving'], hl:['Strategic Planning','Team Leadership'] },
-  { h:'Communication & Sales', d:'Presenting ideas and working with people.', tags:['Presentation Development','Professional Communication','Parent Communication','Customer Relationship Management','Sales Techniques','Merchandising','Persuasion','Product Knowledge'], hl:['Presentation Development','Professional Communication'] },
-  { h:'Sports & Coaching', d:'Coaching, activity planning and teamwork.', tags:['Sports Coaching','Activity Planning','Child Engagement','Time Management','Teamwork','Adaptability','Event Support'], hl:['Sports Coaching'] },
-];
-
-function Skills() {
-  const ref = useRef(null);
-  const inView = useInView(ref,{once:true,margin:'-120px'});
-  let k = 0;
-  return (
-    <Section id="skills" title="Skills">
-      <div ref={ref} className="grid gap-x-10 md:grid-cols-2 lg:grid-cols-4">
-        {SKILLS.map((c,ci) => (
-          <Reveal key={c.h} delay={ci*.08} className="border-t border-fg py-4">
-            <h3 className="text-2xl font-bold" style={{lineHeight:1.05}}>{c.h}</h3>
-            <p className="mb-4 mt-2 text-sm text-muted">{c.d}</p>
-            <div className="flex flex-wrap gap-2">
-              {c.tags.map(t => { const idx = k++; return <span key={t} className={`chip ${c.hl.includes(t)?'hl':''} ${inView?'wave':''}`} style={{...(inView?{animationDelay:`${idx*.06}s`}:{}),paddingTop:'clamp(3px,.7svh,6px)',paddingBottom:'clamp(3px,.7svh,6px)'}}>{t}</span>; })}
-            </div>
-          </Reveal>
-        ))}
-      </div>
-    </Section>
-  );
-}
 
 function Reflections() {
   const [openN,setOpenN] = useState(null);
@@ -1033,12 +1006,31 @@ function Headed() {
 }
 
 function Connect() {
+  const row = "px-6 py-5 md:px-7";
+  const lab = "mb-1.5 text-[10px] font-medium uppercase tracking-[.22em] text-muted";
   return (
     <Section id="connect" title="Contact">
-      <Reveal><p className="display mb-8 text-2xl font-semibold md:text-3xl" style={{letterSpacing:'-0.02em'}}>Let’s Connect</p></Reveal>
-      <div className="grid gap-10 sm:grid-cols-2">
-        <Reveal><div className="cap mb-2">Email</div><a href={`mailto:${PROFILE.email}`} className="break-all text-xl font-semibold underline-offset-4 hover:underline">{PROFILE.email}</a></Reveal>
-        <Reveal delay={.08}><div className="cap mb-2">LinkedIn</div><a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="text-xl font-semibold underline-offset-4 hover:underline">gokula-k-monish <Arrow/></a></Reveal>
+      <div className="grid items-center gap-10 md:grid-cols-[1fr_1.05fr] md:gap-14">
+        <Reveal>
+          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surf px-3 py-1.5 text-[10px] font-medium uppercase tracking-[.22em] text-muted">
+            <span className="h-1.5 w-1.5 rounded-full" style={{background:'#34d399'}} />Open to opportunities
+          </span>
+          <h3 className="display mt-5 font-bold" style={{fontSize:'clamp(40px,7vw,84px)',lineHeight:.95,letterSpacing:'-0.03em'}}>Let’s Connect</h3>
+          <p className="mt-5 max-w-md text-[15px] leading-relaxed text-muted">Open to internships, projects and collaborations across management, CSR and sports operations. Email gets the fastest reply.</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Btn href={`mailto:${PROFILE.email}`}>Send an email <MailIcon/></Btn>
+            <Btn outline href={PROFILE.linkedin} target="_blank" rel="noreferrer">LinkedIn <Arrow/></Btn>
+          </div>
+        </Reveal>
+        <Reveal delay={.1}>
+          <div className="overflow-hidden rounded-3xl border border-line bg-surf">
+            <div className={row}><div className={lab}>Email</div><a href={`mailto:${PROFILE.email}`} className="break-all text-base font-medium hover:underline">{PROFILE.email}</a></div>
+            <div className={row + ' border-t border-line'}><div className={lab}>Phone</div><a href="tel:+918129962946" className="text-base font-medium hover:underline">+91 8129962946</a></div>
+            <div className={row + ' border-t border-line'}><div className={lab}>Based in</div><div className="text-base font-medium">Kochi, India</div></div>
+            <div className={row + ' border-t border-line'}><div className={lab}>Elsewhere</div>
+              <div className="flex gap-2"><IconBtn href={PROFILE.linkedin} label="LinkedIn"><LinkedInIcon/></IconBtn><IconBtn href={`mailto:${PROFILE.email}`} label="Email"><MailIcon/></IconBtn></div></div>
+          </div>
+        </Reveal>
       </div>
     </Section>
   );
@@ -1052,11 +1044,20 @@ function Footer({ go }) {
   return (
     <footer ref={ref} className="relative overflow-hidden border-t border-line px-5 pb-10 pt-20">
       <div className="mx-auto max-w-6xl">
-        <div className="grid gap-10 md:grid-cols-4">
-          <div className="md:col-span-2"><div className="cap mb-4">Explore</div>
-            <div className="grid grid-cols-2 gap-2 text-sm">{LINKS.map(([l,id])=><button key={id} onClick={()=>go(id)} className="text-left text-muted hover:text-fg">{l}</button>)}</div></div>
-          <div><div className="cap mb-4">Get in touch</div><a href={`mailto:${PROFILE.email}`} className="break-all text-sm hover:underline">{PROFILE.email}</a></div>
-          <div className="text-sm text-muted md:text-right">© 2026 Gokula K Monish<br/><button onClick={()=>go('top')} className="mt-3 font-semibold text-fg hover:underline">Back to top ↑</button></div>
+        <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+          <div className="max-w-xl">
+            <div className="mb-2 text-sm font-bold uppercase tracking-wide">Quick Links</div>
+            <p className="text-sm leading-relaxed text-muted">
+              {[['Home','top'],...LINKS].map(([l,id],i,arr) => (
+                <span key={id}><button onClick={()=>go(id)} className="hover:text-fg hover:underline">{l}</button>{i < arr.length - 1 ? ', ' : ''}</span>
+              ))}
+            </p>
+          </div>
+          <div className="text-sm text-muted md:text-right">
+            <div className="font-bold uppercase tracking-wide text-fg">Gokula K Monish Portfolio</div>
+            <div className="mt-1">© 2026 Gokula K Monish. All rights reserved.</div>
+            <button onClick={()=>go('top')} className="mt-3 font-semibold text-fg hover:underline">Back to top ↑</button>
+          </div>
         </div>
         <h2 className="relative z-10 mt-24 text-center text-3xl font-bold md:text-5xl">See you around.</h2>
       </div>
@@ -1367,7 +1368,6 @@ function App() {
         <Reflections />
         <Headed />
         <Achievements />
-        <Skills />
         <Connect />
       </main>
       <Footer go={go} />
