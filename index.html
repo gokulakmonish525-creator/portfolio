@@ -787,9 +787,9 @@ function MbsPhotos({ items, topic, event }) {
   };
   return (
     <>
-      <div className="mt-5 flex flex-wrap gap-4">
+      <div className={single ? 'mt-5' : 'mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3'}>
         {items.map((p,i) => (
-          <figure key={i} className={single ? 'w-full max-w-[560px]' : 'w-[calc(33.333%-11px)] min-w-[150px] max-w-[270px]'}>
+          <figure key={i} className={single ? 'w-full max-w-[560px]' : 'min-w-0'}>
             {miss[i]
               ? <div ref={el => (refs.current[i] = el)} className="grid place-items-center rounded-lg border border-dashed border-line text-[10px] uppercase tracking-widest text-muted" style={{aspectRatio:'4 / 3'}}>Photo to be added</div>
               : <button type="button" onClick={() => open(i)} aria-label={`View photo: ${list[i].title}`} className="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-line bg-surf"
@@ -845,15 +845,32 @@ function PptCard({ ppt, title }) {
 }
 function MbsTopic({ t, n }) {
   const right = !t.noPpt;
+  const [openL,setOpenL] = useState(null);
+  const all = (t.sections||[]).concat(t.blocks||[]);
+  const toggles = all.filter(b => !b.photos);
+  const photoBlocks = all.filter(b => b.photos);
+  const cur = toggles.find(b => b.label === openL);
   return (
     <div className="rounded-2xl border border-line bg-surf p-5 md:p-6">
       <div className={right ? 'grid gap-6 md:grid-cols-[1.2fr_1fr] md:items-start md:gap-10' : ''}>
         <div className="min-w-0">
-          <h5 className="display text-xl font-bold md:text-2xl" style={{lineHeight:1.1}}>{n ? n + '. ' : ''}{t.title}</h5>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <h5 className="display text-xl font-bold md:text-2xl" style={{lineHeight:1.1}}>{n ? n + '. ' : ''}{t.title}</h5>
+            {toggles.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {toggles.map(b => {
+                  const on = openL === b.label;
+                  return <button key={b.label} onClick={() => setOpenL(on ? null : b.label)} aria-expanded={on}
+                    className={'inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors ' + (on ? 'border-fg bg-fg text-bg' : 'border-line hover:bg-fg hover:text-bg')}>{b.label} <span aria-hidden="true">{on ? '−' : '+'}</span></button>;
+                })}
+              </div>
+            )}
+          </div>
+          <AnimatePresence initial={false}>
+            {cur && <motion.div key={cur.label} initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}} transition={{duration:.4,ease:'easeOut'}} className="overflow-hidden"><div className="pt-4"><MbsBlockBody sec={cur} /></div></motion.div>}
+          </AnimatePresence>
           {t.summary && <p className="mt-4 max-w-3xl text-xs leading-relaxed text-fg/90 md:text-sm">{t.summary}</p>}
-          {(t.sections||[]).concat(t.blocks||[]).map((b,i) => b.photos
-            ? <MbsPhotos key={i} items={b.photos} topic={t.title} event={b.event} />
-            : <MbsToggle key={i} label={b.label}><MbsBlockBody sec={b} /></MbsToggle>)}
+          {photoBlocks.map((b,i) => <MbsPhotos key={i} items={b.photos} topic={t.title} event={b.event} />)}
         </div>
         {right && <div className="min-w-0"><div className="cap mb-2">Presentation</div>{t.ppt ? <PptCard ppt={t.ppt} title={t.title} /> : <PptSlot files={t.files} />}</div>}
       </div>
@@ -1035,7 +1052,6 @@ function Connect() {
             <span className="h-1.5 w-1.5 rounded-full" style={{background:'#34d399'}} />Open to opportunities
           </span>
           <h3 className="display mt-5 font-bold" style={{fontSize:'clamp(40px,7vw,84px)',lineHeight:.95,letterSpacing:'-0.03em'}}>Let’s Connect</h3>
-          <p className="mt-5 max-w-md text-[15px] leading-relaxed text-muted">Open to internships, projects and collaborations across management, CSR and sports operations.</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Btn href={`mailto:${PROFILE.email}`}>Send an email <MailIcon/></Btn>
             <Btn outline href={PROFILE.linkedin} target="_blank" rel="noreferrer">LinkedIn <Arrow/></Btn>
@@ -1400,5 +1416,4 @@ function App() {
 }
 createRoot(document.getElementById('root')).render(<App />);
 </script>
-
 </body></html>
