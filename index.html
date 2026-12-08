@@ -520,9 +520,9 @@ function FlyingPortrait() {
 function About({ fly }) {
   return (
     <Section id="about" title="About me">
-      <div className="grid items-start gap-8 md:grid-cols-[1.3fr_1fr] md:gap-16">
+      <div className="grid items-center gap-8 md:grid-cols-[1.2fr_1fr] md:gap-12">
         <Reveal><p className="max-w-xl text-base leading-relaxed text-fg/90 md:text-lg">{PROFILE.about}</p></Reveal>
-        <div className="w-full md:ml-auto" style={{maxWidth:'min(30rem, calc(60svh * .8))'}}>
+        <div className="mx-auto w-full" style={{maxWidth:'min(28rem, calc((100svh - 250px) * .8))'}}>
           {fly ? <div id="about-slot" className="aspect-[4/5] w-full" /> : <Portrait className="aspect-[4/5] w-full" />}
         </div>
       </div>
