@@ -520,8 +520,18 @@ function FlyingPortrait() {
 function About({ fly }) {
   return (
     <Section id="about" title="About me" minH="0px" pb="clamp(8px,2svh,24px)" hgap="clamp(4px,1svh,10px)">
-      <div className="grid items-center gap-8 md:grid-cols-[1.2fr_1fr] md:gap-10">
-        <Reveal><p className="max-w-xl text-base leading-relaxed text-fg/90 md:text-lg">{PROFILE.about}</p></Reveal>
+      <div className="grid items-start gap-6 md:grid-cols-[1.2fr_1fr] md:gap-10">
+        <Reveal>
+          <p className="max-w-xl text-base leading-relaxed text-fg/90 md:text-lg">{PROFILE.about}</p>
+          <div className="mt-6 max-w-xl overflow-hidden rounded-2xl border border-line bg-surf">
+            {[['Place','Kochi, India'],['Languages known','English & Malayalam'],['Hobbies','Junk journaling']].map(([k,v],i)=>(
+              <div key={k} className={'flex items-baseline justify-between gap-6 px-5 py-3.5 ' + (i ? 'border-t border-line' : '')}>
+                <span className="text-[10px] font-medium uppercase tracking-[.22em] text-muted">{k}</span>
+                <span className="text-right text-sm font-medium md:text-base">{v}</span>
+              </div>
+            ))}
+          </div>
+        </Reveal>
         <div className="mx-auto w-full" style={{maxWidth:'min(28rem, calc((100svh - 215px) * .8))'}}>
           {fly ? <div id="about-slot" className="aspect-[4/5] w-full" /> : <Portrait className="aspect-[4/5] w-full" />}
         </div>
